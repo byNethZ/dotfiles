@@ -59,3 +59,8 @@
 (package! prisma-mode :recipe (:host github :repo "pimeys/emacs-prisma-mode" :branch "main"))
 
 (package! gptel)
+
+(package! super-save)
+
+(package! gh-copilot-chat
+  :recipe (:host github :repo "chep/gh-copilot-chat.el" :files ("*.el")))

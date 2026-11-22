@@ -277,7 +277,24 @@
   (setq super-save-auto-save-when-idle t
         super-save-idle-duration 5))
 
-(after! treemacs
+;; (after! treemacs
+;;   (map! :leader
+;;         (:prefix ("w" . "window")
+;;          :desc "Select Treemacs window" "a" #'treemacs-select-window)))
+
+(use-package! gh-copilot-chat
+  :after (copilot)
+  :config
+  (setq gh-copilot-chat-frontend 'markdown-mode) ;; Recommended for better formatting
+  ;; Add some basic keybindings
   (map! :leader
-        (:prefix ("w" . "window")
-         :desc "Select Treemacs window" "a" #'treemacs-select-window)))
+        :prefix "c"
+        :desc "Gh-Copilot Chat" "c" #'gh-copilot-chat-display
+        :desc "Gh-Copilot Chat Help" "h" #'gh-copilot-chat-help
+        :desc "Gh-Copilot Chat Reset" "r" #'gh-copilot-chat-reset))
+
+;; --- COOPERACIÓN CON GIT ---
+(after! (gh-copilot-chat magit) ; Asegúrate de que magit también esté cargado si usas git-commit
+  (add-hook 'git-commit-setup-hook (lambda ()
+                                     (require 'gh-copilot-chat)
+                                     (gh-copilot-chat-insert-commit-message))))
