@@ -198,3 +198,5 @@ conda-on() {
 
     conda activate base
 }
+
+. "$HOME/.config/laravel-cli/env.sh"
