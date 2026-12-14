@@ -200,3 +200,15 @@ conda-on() {
 }
 
 . "$HOME/.config/laravel-cli/env.sh"
+
+up-callahan-machine() {
+    qemu-system-x86_64 \
+  -enable-kvm -cpu host -smp 4 -m 16G \
+  -drive file=$HOME/vms/debian13.qcow2,if=virtio,format=qcow2 \
+  -netdev user,id=net0 -device e1000,netdev=net0 \
+  -device virtio-vga,max_outputs=2 \
+  -spice port=5900,addr=127.0.0.1,disable-ticketing=on \
+  -device virtio-serial-pci \
+  -device virtserialport,chardev=spicechannel0,name=com.redhat.spice.0 \
+  -chardev spicevmc,id=spicechannel0,name=vdagent
+}
